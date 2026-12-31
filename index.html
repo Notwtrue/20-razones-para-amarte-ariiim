@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff0f6">
+<title>20 razones para amarte 💗</title>
+<style>
+:root{--pink:#f7bfd2;--deep:#9b5574;--ink:#70475b;--paper:#fffafc}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:radial-gradient(circle at 15% 15%,#fff 0 2px,transparent 3px),linear-gradient(145deg,#fff5f8,#fce4ee 55%,#f6e8ff);display:flex;align-items:center;justify-content:center;padding:24px;overflow-x:hidden}
+body:before,body:after{content:"✦";position:fixed;color:#e9a9c2;font-size:24px;opacity:.65;animation:float 5s ease-in-out infinite;pointer-events:none}
+body:before{top:12%;left:9%}body:after{right:10%;bottom:13%;animation-delay:1.8s}
+@keyframes float{50%{transform:translateY(-13px) rotate(18deg)}}
+main{width:min(100%,680px);text-align:center}
+h1{font-size:clamp(2rem,7vw,3.2rem);font-weight:normal;margin:0 0 8px;color:#a85e7e}
+.mascot{display:block;width:145px;height:145px;object-fit:contain;margin:0 auto -2px;filter:drop-shadow(0 5px 8px #a76c8620)}
+.subtitle{font-family:Arial,sans-serif;font-size:.96rem;line-height:1.5;margin:0 auto 22px;max-width:440px;color:#95677b}
+.jar-wrap{position:relative;width:min(330px,82vw);height:390px;margin:0 auto 18px;display:flex;align-items:flex-end;justify-content:center}
+.jar{position:relative;width:270px;height:300px;border:5px solid rgba(255,255,255,.9);border-top:0;border-radius:24px 24px 72px 72px;background:linear-gradient(100deg,rgba(255,255,255,.54),rgba(255,255,255,.12) 30%,rgba(255,255,255,.38) 75%);box-shadow:inset 10px 0 20px #fff8, inset -8px 0 16px #e8b7ca55,0 18px 30px #b77b9840;overflow:hidden;backdrop-filter:blur(3px);transition:transform .65s}
+.jar:before{content:"";position:absolute;left:15px;top:25px;width:13px;height:210px;border-radius:20px;background:#fff9;transform:rotate(2deg);z-index:2}
+.jar:after{content:"";position:absolute;right:18px;top:42px;width:5px;height:150px;border-radius:20px;background:#fff8}
+.rim{position:absolute;bottom:288px;width:220px;height:32px;border:5px solid #fff;border-radius:12px;background:linear-gradient(#f9dce8,#e9b9cc);box-shadow:0 5px 10px #a76c8640;z-index:3;transition:transform .6s}
+.lid{position:absolute;bottom:318px;width:190px;height:23px;border:4px solid #fff;border-radius:9px;background:linear-gradient(#eebfd0,#d998b3);z-index:4;transition:transform .7s,opacity .4s;box-shadow:0 4px 8px #a76c8640}
+.jar-label{position:absolute;z-index:3;bottom:105px;left:50%;transform:translateX(-50%) rotate(-2deg);width:170px;padding:12px 8px;background:#fff7f8dd;border:1px solid #fff;border-radius:12px;font-size:1.08rem;color:#a45c7b;box-shadow:0 3px 12px #a76c8620}
+.stars{position:absolute;inset:25px 10px 18px;display:flex;align-content:flex-end;align-items:flex-end;justify-content:center;flex-wrap:wrap;gap:3px 0;padding:10px 5px 5px;opacity:.95}
+.star{border:0;background:transparent;padding:2px;cursor:pointer;font-size:34px;line-height:1;filter:drop-shadow(0 2px 2px #93637b44);transition:transform .2s,filter .2s;animation:twinkle 2.8s ease-in-out infinite}
+.star:nth-child(3n){animation-delay:.7s}.star:nth-child(4n){animation-delay:1.3s}
+.star:hover,.star:focus-visible{transform:scale(1.25) rotate(10deg);filter:drop-shadow(0 0 8px #fff)}
+@keyframes twinkle{50%{filter:drop-shadow(0 0 7px #fff);transform:translateY(-3px)}}
+.closed .stars{opacity:0;transform:translateY(30px);transition:opacity .3s,transform .5s}
+.closed .jar{transform:translateY(5px)}
+.closed .jar-label{opacity:.95}
+.open .lid{transform:translate(75px,-55px) rotate(18deg);opacity:.8}
+.open .rim{transform:translateY(-5px)}
+.open .stars{opacity:1}
+.hint{font-family:Arial,sans-serif;font-size:.9rem;color:#98677d;margin:0 0 12px}
+.open-btn{border:0;border-radius:999px;padding:13px 24px;background:#d98eae;color:white;font:600 1rem Arial,sans-serif;box-shadow:0 7px 16px #b9789638;cursor:pointer;transition:transform .2s,background .2s}
+.open-btn:hover{transform:translateY(-2px);background:#c9789c}
+.progress{font: .82rem Arial,sans-serif;color:#9c7183;margin-top:13px}
+.modal{position:fixed;inset:0;background:#5c344b66;display:none;align-items:center;justify-content:center;padding:22px;z-index:10}
+.modal.show{display:flex}
+.note{position:relative;width:min(100%,430px);background:#fffafc;border:2px solid white;border-radius:24px;padding:30px 25px 24px;box-shadow:0 20px 60px #542b4240;animation:appear .25s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.note-star{font-size:42px;margin-bottom:8px}
+.note h2{font-size:1.2rem;font-weight:normal;color:#b36b89;margin:0 0 16px}
+.note p{font-size:1.35rem;line-height:1.5;margin:0 0 22px;color:#765064}
+.close{border:0;background:#f5d9e5;color:#8e5670;border-radius:999px;padding:10px 20px;font:600 .9rem Arial,sans-serif;cursor:pointer}
+.footer{font: .76rem Arial,sans-serif;color:#ae8195;margin-top:25px}
+@media(max-width:390px){.jar{width:245px}.rim{width:205px}.lid{width:175px}.star{font-size:30px}.jar-label{bottom:100px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>20 razones para amarte</h1>
+  <img class="mascot" src="assets/cuello-largo.png" alt="Dinosaurio Cuello Largo abrazando un corazón rosa"><p class="subtitle">Un frasquito lleno de pequeños recuerdos, sentimientos y razones por las que te amo. 💗</p>
+  <section class="jar-wrap closed" id="jarWrap" aria-label="Frasco de estrellas">
+    <div class="lid"></div><div class="rim"></div>
+    <div class="jar">
+      <div class="stars" id="stars"></div>
+      <div class="jar-label">Para vos, con amor ♡</div>
+    </div>
+  </section>
+  <p class="hint" id="hint">Tocá el frasquito para descubrir lo que guarda.</p>
+  <button class="open-btn" id="openBtn">Abrir el frasquito 💕</button>
+  <div class="progress" id="progress">20 estrellitas esperando ser descubiertas</div>
+  <div class="footer">Hecho con mucho amor, una estrellita a la vez ✨</div>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
+  <div class="note">
+    <div class="note-star" id="noteStar">⭐</div>
+    <h2 id="noteTitle">Estrellita</h2>
+    <p id="noteText"></p>
+    <button class="close" id="closeBtn">Guardar en mi corazón 💗</button>
+  </div>
+</div>
+<script>
+const messages = [
+"Amo la carita que pones cuando te doy una besito en la frente",
+"Amo cada abrazo que nos dimos",
+"Amo todas las veces que merendamos juntos",
+"Amo cada parte de vos",
+"Amo lo que me haces sentir cuando estamos juntos",
+"Amo esa pequeña sonrisa que tenés cada vez que te ríes",
+"Amo el día que tomamos la decisión de conocernos",
+"Amo poder cuidarte aún cuando las cosas no estén bien",
+"Amo decirte cosas lindas y ver que te pones contenta",
+"Amo tus ojos que se llenan de brillo cuando estamos juntos",
+"Amo que más cosas entre nosotros sean sin prisa",
+"Amo cada pequeño problema que hace la relación más fuerte",
+"Amor darte besitos y poder sentir amor con cada uno de ellos",
+"Amo nuestra pequeña familia y la gran Mami que eres",
+"Amo que aún siendo libres decidamos estar con el otro",
+"Amo cada vez que pienso en que algún día solo seremos vos y yo",
+"Amo que me hagas feliz aún con solo una sonrisita",
+"Amo tu cabello, tus ojos, tú carita, tu forma de ser y en general todo lo que sos",
+"Amo pensar en cada recuerdo que tenemos juntos",
+"Amo vez que pienso en los días que estamos juntos y saber que solo son el principio"
+];
+const colors = ["#f5a8c5","#c7b0ed","#f6d36e","#a8dfc5","#f4b59d"];
+const symbols = ["★","✦","✧","★","✦"];
+const wrap = document.getElementById("jarWrap");
+const stars = document.getElementById("stars");
+const openBtn = document.getElementById("openBtn");
+const hint = document.getElementById("hint");
+const modal = document.getElementById("modal");
+const read = new Set();
+let isOpen = false;
+messages.forEach((message,index)=>{
+  const button=document.createElement("button");
+  button.className="star";
+  button.type="button";
+  button.textContent=symbols[index%symbols.length];
+  button.style.color=colors[index%colors.length];
+  button.style.transform=`rotate(${(index%5-2)*8}deg)`;
+  button.setAttribute("aria-label",`Leer estrellita ${index+1}`);
+  button.addEventListener("click",()=>showMessage(index));
+  stars.appendChild(button);
+});
+function setOpen(value){
+  isOpen=value;
+  wrap.classList.toggle("open",value);
+  wrap.classList.toggle("closed",!value);
+  openBtn.textContent=value?"Cerrar el frasquito 💗":"Abrir el frasquito 💕";
+  hint.textContent=value?"Elegí una estrellita para leer tu mensaje.":"Tocá el frasquito para descubrir lo que guarda.";
+}
+function showMessage(index){
+  if(!isOpen)return;
+  document.getElementById("noteStar").textContent=symbols[index%symbols.length];
+  document.getElementById("noteStar").style.color=colors[index%colors.length];
+  document.getElementById("noteTitle").textContent=`Estrellita ${index+1} de 20`;
+  document.getElementById("noteText").textContent=messages[index];
+  modal.classList.add("show");
+  read.add(index);
+  document.getElementById("progress").textContent=`${read.size} de 20 estrellitas descubiertas 💫`;
+}
+openBtn.addEventListener("click",()=>setOpen(!isOpen));
+document.getElementById("closeBtn").addEventListener("click",()=>modal.classList.remove("show"));
+modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("show")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")modal.classList.remove("show")});
+</script>
+</body>
+</html>

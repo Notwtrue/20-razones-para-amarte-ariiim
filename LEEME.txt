@@ -1,0 +1,14 @@
+20 RAZONES PARA AMARTE
+
+Vista previa:
+- Abre index.html en tu navegador.
+- Mantén la carpeta assets junto a index.html; contiene la ilustración de Cuello Largo.
+
+Publicación gratuita:
+1. Crea una cuenta en https://github.com/ si todavía no tienes.
+2. Crea un repositorio público llamado 20-razones-para-amarte.
+3. Sube index.html y la carpeta assets.
+4. En Settings > Pages, elige Deploy from a branch, selecciona main y / (root), y guarda.
+5. GitHub te mostrará el enlace público de la página cuando termine de publicarse.
+
+No cambies el nombre de la carpeta assets ni el archivo cuello-largo.png, porque la página los usa.
