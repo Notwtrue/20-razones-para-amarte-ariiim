@@ -48,6 +48,32 @@ h1{font-size:clamp(2rem,7vw,3.2rem);font-weight:normal;margin:0 0 8px;color:#a85
 .close{border:0;background:#f5d9e5;color:#8e5670;border-radius:999px;padding:10px 20px;font:600 .9rem Arial,sans-serif;cursor:pointer}
 .footer{font: .76rem Arial,sans-serif;color:#ae8195;margin-top:25px}
 @media(max-width:390px){.jar{width:245px}.rim{width:205px}.lid{width:175px}.star{font-size:30px}.jar-label{bottom:100px}}
+.jar-wrap{cursor:pointer}
+.star.read{opacity:.4;animation:none}
+.final-btn{display:none;margin:14px auto 0}
+textarea{width:100%;min-height:100px;border:2px solid #f5d9e5;border-radius:14px;padding:12px;font:1rem Arial,sans-serif;color:#70475b;margin-bottom:14px}
+.note{max-height:100%;overflow-y:auto}
+.stars{display:block;inset:0;padding:0;opacity:1}
+.star{position:absolute;width:36px;height:36px;padding:0;animation:none;transform:rotate(var(--r))}
+.open .star{animation:fall .9s backwards;animation-delay:var(--d)}
+.star:hover,.star:focus-visible{transform:scale(1.2) rotate(var(--r));z-index:2}
+@keyframes fall{0%{transform:translateY(-300px) rotate(-180deg);animation-timing-function:cubic-bezier(.5,0,1,1)}65%{transform:translateY(0) rotate(var(--r));animation-timing-function:ease-out}80%{transform:translateY(-14px) rotate(var(--r));animation-timing-function:ease-in}100%{transform:translateY(0) rotate(var(--r))}}
+.jar-label{bottom:175px}
+@media(max-width:390px){.jar-label{bottom:175px}}
+/* Frasco más pequeño y tapa de madera */
+.jar-wrap{width:min(290px,82vw);height:345px}
+.jar{width:232px;height:258px;border-radius:22px 22px 62px 62px}
+.jar:before{height:175px}.jar:after{height:125px}
+.rim{width:190px;height:28px;bottom:246px}
+.lid{width:166px;height:28px;bottom:273px;border:3px solid #8a5a35;background:repeating-linear-gradient(176deg,transparent 0 5px,#7a492855 5px 6px,transparent 6px 9px),linear-gradient(#d7a66f,#b47a48)}
+.open .lid{transform:translate(65px,-45px) rotate(18deg);opacity:1}
+.bow{position:absolute;left:50%;top:-9px;width:64px;transform:translateX(-50%)}
+.star{width:32px;height:32px;font-size:30px}
+.jar-label,.closed .jar-label{bottom:150px;width:155px;font-size:1rem}
+@media(max-width:390px){.jar{width:232px}.rim{width:190px}.lid{width:166px}.jar-label{bottom:150px}}
+.star{width:44px;height:44px;font-size:48px}
+.open .jar-label{opacity:0;pointer-events:none}
+@media(max-width:390px){.star{font-size:48px}}
 </style>
 </head>
 <body>
@@ -55,7 +81,7 @@ h1{font-size:clamp(2rem,7vw,3.2rem);font-weight:normal;margin:0 0 8px;color:#a85
   <h1>20 razones para amarte</h1>
   <img class="mascot" src="assets/cuello-largo.png" alt="Dinosaurio Cuello Largo abrazando un corazón rosa"><p class="subtitle">Un frasquito lleno de pequeños recuerdos, sentimientos y razones por las que te amo. 💗</p>
   <section class="jar-wrap closed" id="jarWrap" aria-label="Frasco de estrellas">
-    <div class="lid"></div><div class="rim"></div>
+    <div class="lid"><svg class="bow" viewBox="0 0 64 40" aria-hidden="true"><g fill="#e98fb3" stroke="#b85f85" stroke-width="2" stroke-linejoin="round"><path d="M29 19 L20 37 L27 34 L32 38 Z"/><path d="M35 19 L44 37 L37 34 L32 38 Z"/><path d="M32 18 C20 2 4 4 6 16 C8 28 22 26 32 18Z"/><path d="M32 18 C44 2 60 4 58 16 C56 28 42 26 32 18Z"/><circle cx="32" cy="18" r="6"/></g></svg></div><div class="rim"></div>
     <div class="jar">
       <div class="stars" id="stars"></div>
       <div class="jar-label">Para vos, con amor ♡</div>
@@ -64,6 +90,7 @@ h1{font-size:clamp(2rem,7vw,3.2rem);font-weight:normal;margin:0 0 8px;color:#a85
   <p class="hint" id="hint">Tocá el frasquito para descubrir lo que guarda.</p>
   <button class="open-btn" id="openBtn">Abrir el frasquito 💕</button>
   <div class="progress" id="progress">20 estrellitas esperando ser descubiertas</div>
+  <button class="open-btn final-btn" id="finalBtn">Una última pregunta 💌</button>
   <div class="footer">Hecho con mucho amor, una estrellita a la vez ✨</div>
 </main>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
@@ -74,28 +101,38 @@ h1{font-size:clamp(2rem,7vw,3.2rem);font-weight:normal;margin:0 0 8px;color:#a85
     <button class="close" id="closeBtn">Guardar en mi corazón 💗</button>
   </div>
 </div>
+<div class="modal" id="finalModal" role="dialog" aria-modal="true" aria-labelledby="question">
+  <div class="note">
+    <div class="note-star">💌</div>
+    <h2 id="question"></h2>
+    <textarea id="answer" aria-label="Tu respuesta" placeholder="Escribí tu respuesta acá..."></textarea>
+    <button class="open-btn" id="sendBtn">Enviar mi respuesta 💗</button>
+    <p class="hint" id="warn" aria-live="polite"></p>
+    <button class="close" id="laterBtn">Volver al frasquito</button>
+  </div>
+</div>
 <script>
 const messages = [
-"Amo la carita que pones cuando te doy una besito en la frente",
+"Amo la carita que pones cuando te doy un besito en la frente",
 "Amo cada abrazo que nos dimos",
 "Amo todas las veces que merendamos juntos",
 "Amo cada parte de vos",
-"Amo lo que me haces sentir cuando estamos juntos",
-"Amo esa pequeña sonrisa que tenés cada vez que te ríes",
+"Amo lo que me hacés sentir cuando estamos juntos",
+"Amo esa pequeña sonrisa que tenés cada vez que te reís",
 "Amo el día que tomamos la decisión de conocernos",
-"Amo poder cuidarte aún cuando las cosas no estén bien",
-"Amo decirte cosas lindas y ver que te pones contenta",
+"Amo poder cuidarte aun cuando las cosas no estén bien",
+"Amo decirte cosas lindas y ver que te ponés contenta",
 "Amo tus ojos que se llenan de brillo cuando estamos juntos",
-"Amo que más cosas entre nosotros sean sin prisa",
+"Amo que vivamos nuestras cosas sin prisa",
 "Amo cada pequeño problema que hace la relación más fuerte",
-"Amor darte besitos y poder sentir amor con cada uno de ellos",
-"Amo nuestra pequeña familia y la gran Mami que eres",
-"Amo que aún siendo libres decidamos estar con el otro",
+"Amo darte besitos y poder sentir amor con cada uno de ellos",
+"Amo nuestra pequeña familia y la gran mami que sos",
+"Amo que aun siendo libres decidamos estar con el otro",
 "Amo cada vez que pienso en que algún día solo seremos vos y yo",
 "Amo que me hagas feliz aún con solo una sonrisita",
-"Amo tu cabello, tus ojos, tú carita, tu forma de ser y en general todo lo que sos",
+"Amo tu cabello, tus ojos, tu carita, tu forma de ser y en general todo lo que sos",
 "Amo pensar en cada recuerdo que tenemos juntos",
-"Amo vez que pienso en los días que estamos juntos y saber que solo son el principio"
+"Amo cada vez que pienso en los días que estamos juntos y saber que solo son el principio"
 ];
 const colors = ["#f5a8c5","#c7b0ed","#f6d36e","#a8dfc5","#f4b59d"];
 const symbols = ["★","✦","✧","★","✦"];
@@ -116,6 +153,26 @@ messages.forEach((message,index)=>{
   button.setAttribute("aria-label",`Leer estrellita ${index+1}`);
   button.addEventListener("click",()=>showMessage(index));
   stars.appendChild(button);
+});
+// Gravedad: acomoda las estrellas apiladas en el fondo del frasco
+const rows=[4,5,5,4,2];
+// Orden al azar: cambia cada vez que se carga la página
+const shuffled=[...stars.children];
+for(let i=shuffled.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+}
+let n=0;
+rows.forEach((count,row)=>{
+  for(let c=0;c<count;c++,n++){
+    const b=shuffled[n];
+    const x=(c-(count-1)/2)*43+(n*7%5-2);
+    b.style.left=`calc(50% + ${x-22}px)`;
+    b.style.bottom=`${6+row*38+(n*5%7)}px`;
+    b.style.transform="";
+    b.style.setProperty("--r",`${(n*47%70)-35}deg`);
+    b.style.setProperty("--d",`${row*0.25+(n*3%7)*0.05}s`);
+  }
 });
 function setOpen(value){
   isOpen=value;
@@ -138,6 +195,36 @@ openBtn.addEventListener("click",()=>setOpen(!isOpen));
 document.getElementById("closeBtn").addEventListener("click",()=>modal.classList.remove("show"));
 modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("show")});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")modal.classList.remove("show")});
+// Cambiá la pregunta acá
+const QUESTION = "¿Cuál es tu recuerdo favorito de nosotros y por qué?";
+const $ = id => document.getElementById(id);
+const save = (k,v) => { try { localStorage.setItem(k,v); } catch(e) {} };
+const load = k => { try { return localStorage.getItem(k); } catch(e) { return null; } };
+function refresh(){
+  [...stars.children].forEach((b,i)=>b.classList.toggle("read",read.has(i)));
+  if(read.size) $("progress").textContent=`${read.size} de 20 estrellitas descubiertas 💫`;
+  if(read.size===messages.length) $("finalBtn").style.display="block";
+}
+try { JSON.parse(load("leidas")||"[]").forEach(i=>read.add(i)); } catch(e) {}
+$("question").textContent=QUESTION;
+$("answer").value=load("respuesta")||"";
+refresh();
+wrap.addEventListener("click",()=>{ if(!isOpen) setOpen(true); });
+stars.addEventListener("click",()=>{ save("leidas",JSON.stringify([...read])); refresh(); });
+let asked=false;
+function afterNote(){ if(read.size===messages.length && !asked){ asked=true; $("finalModal").classList.add("show"); } }
+$("closeBtn").addEventListener("click",afterNote);
+modal.addEventListener("click",e=>{ if(e.target===modal) afterNote(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ if($("finalModal").classList.contains("show")) $("finalModal").classList.remove("show"); else if(read.size===messages.length) afterNote(); } });
+$("finalBtn").addEventListener("click",()=>$("finalModal").classList.add("show"));
+$("laterBtn").addEventListener("click",()=>$("finalModal").classList.remove("show"));
+$("answer").addEventListener("input",e=>save("respuesta",e.target.value));
+$("sendBtn").addEventListener("click",()=>{
+  const a=$("answer").value.trim();
+  if(!a){ $("warn").textContent="Escribí tu respuesta primero 💗"; return; }
+  $("warn").textContent="";
+  window.open("https://wa.me/?text="+encodeURIComponent(QUESTION+"\n\n"+a),"_blank");
+});
 </script>
 </body>
 </html>
